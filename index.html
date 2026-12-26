@@ -22,7 +22,7 @@ a{color:inherit}
 .scene>.shade{position:absolute;inset:0}
 .scene>.in{position:relative;flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:22px 20px 30px}
 .pill{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;min-height:60px;padding:16px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;width:100%}
-.pill:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.pill:focus-visible,input:focus-visible,textarea:focus-visible,.opt:has(:focus-visible),.drop:focus-within{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -95,14 +95,15 @@ a{color:inherit}
 #order .shade{background:linear-gradient(180deg,rgba(20,16,12,.35),rgba(20,16,12,.85))}
 #order form{margin-top:auto;background:rgba(251,247,239,.97);color:var(--ink);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
 #order h2{font-size:30px}
-#order .prices{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:15px;font-weight:700;color:#5B4B3C}#order .prices span{white-space:nowrap}
 .drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--ink);border-radius:16px;padding:22px 14px;text-align:center;font-weight:800;font-size:19px;cursor:pointer;background:#fff}
 .drop small{font-weight:500;font-size:15px;color:#5B4B3C}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .opt{display:flex;gap:12px;align-items:center;border:2px solid #DDD3C3;border-radius:14px;padding:14px;background:#fff;font-size:17px}
+.opt .t{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}.opt small{font-size:15px;line-height:1.4;color:#5B4B3C}.opt .pr{font-size:20px;flex:none}.opt:has(:checked){border-color:var(--ink);background:#FFF6E0}
 .opt input{width:24px;height:24px;accent-color:var(--ink);flex:none}
 .fld{display:flex;flex-direction:column;gap:6px;font-weight:700}
-.fld input{font:inherit;font-weight:400;font-size:18px;padding:14px;border:2px solid #DDD3C3;border-radius:14px;background:#fff;color:var(--ink)}
+.fld small{font-weight:400;color:#5B4B3C}.fld textarea{resize:vertical;min-height:96px}
+.fld input,.fld textarea{font:inherit;font-weight:400;font-size:18px;padding:14px;border:2px solid #DDD3C3;border-radius:14px;background:#fff;color:var(--ink)}
 #order .note{margin:0;font-size:15px;text-align:center;color:#5B4B3C}
 #order .err{margin:0;font-size:15px;font-weight:700;color:#A23A22}
 #thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -112,6 +113,7 @@ a{color:inherit}
 #thumbs svg{position:absolute;top:4px;right:4px;width:24px;height:24px;padding:5px;border-radius:50%;background:var(--ink);color:#fff}
 #plan{background:#FBE3DC;color:var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 #plan[hidden]{display:none}
+#send{font-size:18px;padding:16px 10px;white-space:nowrap}
 #send:disabled{opacity:.7;cursor:default}
 footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding:22px 20px}
 </style>
@@ -121,15 +123,15 @@ footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding
 <div class="in">
 <form id="f">
 <h2>Στείλτε τη φωτογραφία σας</h2>
-<div class="prices"><span>1 φωτογραφία €12</span><span>5 για €45</span><span>Κίνηση +€15</span></div>
-<label class="opt"><input id="p1" type="radio" name="Πακέτο" value="Καθάρισμα και χρώμα (€12)" checked>Καθάρισμα και χρώμα · €12</label>
-<label class="opt"><input id="p2" type="radio" name="Πακέτο" value="Και να κινείται σε βίντεο (€27)">Και να κινείται σε βίντεο · €27</label>
-<label class="opt"><input id="p3" type="radio" name="Πακέτο" value="5 φωτογραφίες, καθάρισμα και χρώμα (€45)">5 φωτογραφίες · €45</label>
+<label class="opt"><input id="p1" type="radio" name="Πακέτο" value="1 φωτογραφία με χρώμα (€12)" checked><span class="t"><b>1 φωτογραφία με χρώμα</b><small>Σβήνουμε τις φθορές και βάζουμε χρώμα. Παίρνετε μία εικόνα.</small></span><b class="pr">€12</b></label>
+<label class="opt"><input id="p2" type="radio" name="Πακέτο" value="1 φωτογραφία με χρώμα και βίντεο (€27)"><span class="t"><b>1 φωτογραφία με χρώμα και βίντεο</b><small>Παίρνετε την έγχρωμη εικόνα και ένα σύντομο βίντεο, όπου η φωτογραφία κινείται.</small></span><b class="pr">€27</b></label>
+<label class="opt"><input id="p3" type="radio" name="Πακέτο" value="5 φωτογραφίες με χρώμα, χωρίς βίντεο (€45)"><span class="t"><b>5 φωτογραφίες με χρώμα</b><small>Σβήνουμε τις φθορές και βάζουμε χρώμα και στις 5. Μόνο εικόνες, χωρίς βίντεο.</small></span><b class="pr">€45</b></label>
 <label class="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="fl">Πατήστε για να διαλέξετε φωτογραφία</span><small id="fs">από το κινητό σας</small><input id="photo" type="file" accept="image/*"></label>
 <div id="thumbs" hidden></div>
 <p class="err" id="err" role="alert" hidden></p>
 <label class="fld">Το όνομά σας<input id="name" type="text" name="Όνομα" autocomplete="name" required></label>
 <label class="fld">Το κινητό σας<input id="tel" type="tel" name="Κινητό" autocomplete="tel" inputmode="tel" required></label>
+<label class="fld"><span>Παρατηρήσεις <small>(αν θέλετε)</small></span><textarea id="note" name="Παρατηρήσεις" rows="3" maxlength="500" placeholder="Π.χ. το φόρεμα ήταν μπλε"></textarea></label>
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="pill gold" id="send" type="submit">Συνέχεια στην πληρωμή · €12</button>
 <div id="plan" role="alert" tabindex="-1" hidden>
@@ -194,7 +196,7 @@ ph.addEventListener('change',()=>{
 });
 ['p1','p2','p3'].forEach(id=>$(id).addEventListener('change',()=>{pics=pics.slice(0,max());err.hidden=true;draw();}));
 const fail=()=>{
- const d=new FormData(f),body='Όνομα: '+d.get('Όνομα')+'\nΚινητό: '+d.get('Κινητό')+'\nΠακέτο: '+d.get('Πακέτο')+'\n\n'+(max()>1?'Προσθέστε εδώ τις 5 φωτογραφίες σας.':'Προσθέστε εδώ τη φωτογραφία σας.');
+ const d=new FormData(f),body='Όνομα: '+d.get('Όνομα')+'\nΚινητό: '+d.get('Κινητό')+'\nΠακέτο: '+d.get('Πακέτο')+(d.get('Παρατηρήσεις').trim()?'\nΠαρατηρήσεις: '+d.get('Παρατηρήσεις').trim():'')+'\n\n'+(max()>1?'Προσθέστε εδώ τις 5 φωτογραφίες σας.':'Προσθέστε εδώ τη φωτογραφία σας.');
  mail.href='mailto:xana.zontanes@gmail.com?subject='+encodeURIComponent('Νέα παραγγελία · Ξανά Ζωντανές')+'&body='+encodeURIComponent(body);
  send.textContent='Δοκιμάστε ξανά';plan.hidden=false;plan.focus({preventScroll:true});plan.scrollIntoView({block:'center'});
 };
@@ -205,8 +207,10 @@ f.addEventListener('submit',async e=>{
  busy=true;plan.hidden=true;send.disabled=true;send.textContent='Στέλνουμε…';
  try{
   const photos=await Promise.all(pics.map(p=>p.job||start(p)));
-const price_=price(),o=await post({action:'order',photos,name:d.get('Όνομα'),tel:d.get('Κινητό'),pack:d.get('Πακέτο')},40000);
-  location.href='pay.html?p='+price_+'&k='+encodeURIComponent(o.ref);
+  const amount=price(),order={action:'order',photos,name:d.get('Όνομα'),tel:d.get('Κινητό'),pack:d.get('Πακέτο'),note:d.get('Παρατηρήσεις').trim(),ref:'XZ'+(1000+Math.floor(Math.random()*9000))};
+  // Η σελίδα πληρωμής ανοίγει αμέσως και στέλνει εκείνη την παραγγελία.
+  try{sessionStorage.setItem('order',JSON.stringify(order));}catch(_){await post(order,40000);}
+  location.href='pay.html?p='+amount+'&k='+order.ref;
  }catch(_){fail();}
  finally{busy=false;send.disabled=false;}
 });
