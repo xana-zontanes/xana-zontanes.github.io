@@ -79,7 +79,7 @@ a{color:inherit}
 <ol>
 <li><span class="n">1</span><span><b>Φωτογραφίστε</b> την παλιά φωτογραφία με το κινητό σας.</span></li>
 <li><span class="n">2</span><span><b>Στείλτε την</b> με το κουμπί πιο κάτω.</span></li>
-<li><span class="n">3</span><span><b>Σας καλούμε</b> για την πληρωμή και την έχετε έτοιμη εντός 1 ημέρας.</span></li>
+<li><span class="n">3</span><span><b>Πληρώνετε</b> με ασφάλεια και την έχετε έτοιμη εντός 1 ημέρας.</span></li>
 </ol>
 <div class="ba">
 <figure><img src="img/before.jpg" alt="Ασπρόμαυρη φωτογραφία του 1903: γυναίκα στην πόρτα μπαλκονιού" loading="lazy"><figcaption>Πριν</figcaption></figure>
@@ -105,6 +105,11 @@ a{color:inherit}
 .fld input{font:inherit;font-weight:400;font-size:18px;padding:14px;border:2px solid #DDD3C3;border-radius:14px;background:#fff;color:var(--ink)}
 #order .note{margin:0;font-size:15px;text-align:center;color:#5B4B3C}
 #order .err{margin:0;font-size:15px;font-weight:700;color:#A23A22}
+#thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#thumbs[hidden]{display:none}
+#thumbs button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#E5DCCB;cursor:pointer}
+#thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+#thumbs svg{position:absolute;top:4px;right:4px;width:24px;height:24px;padding:5px;border-radius:50%;background:var(--ink);color:#fff}
 #plan{background:#FBE3DC;color:var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 #plan[hidden]{display:none}
 #send:disabled{opacity:.7;cursor:default}
@@ -117,19 +122,22 @@ footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding
 <form id="f">
 <h2>Στείλτε τη φωτογραφία σας</h2>
 <div class="prices"><span>1 φωτογραφία €12</span><span>5 για €45</span><span>Κίνηση +€15</span></div>
-<label class="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="fl">Πατήστε για να διαλέξετε φωτογραφία</span><small>από το κινητό σας</small><input id="photo" type="file" name="attachment" accept="image/*" required></label>
 <label class="opt"><input id="p1" type="radio" name="Πακέτο" value="Καθάρισμα και χρώμα (€12)" checked>Καθάρισμα και χρώμα · €12</label>
 <label class="opt"><input id="p2" type="radio" name="Πακέτο" value="Και να κινείται σε βίντεο (€27)">Και να κινείται σε βίντεο · €27</label>
+<label class="opt"><input id="p3" type="radio" name="Πακέτο" value="5 φωτογραφίες, καθάρισμα και χρώμα (€45)">5 φωτογραφίες · €45</label>
+<label class="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="fl">Πατήστε για να διαλέξετε φωτογραφία</span><small id="fs">από το κινητό σας</small><input id="photo" type="file" accept="image/*"></label>
+<div id="thumbs" hidden></div>
+<p class="err" id="err" role="alert" hidden></p>
 <label class="fld">Το όνομά σας<input id="name" type="text" name="Όνομα" autocomplete="name" required></label>
 <label class="fld">Το κινητό σας<input id="tel" type="tel" name="Κινητό" autocomplete="tel" inputmode="tel" required></label>
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="pill gold" id="send" type="submit">Αποστολή</button>
+<button class="pill gold" id="send" type="submit">Συνέχεια στην πληρωμή · €12</button>
 <div id="plan" role="alert" tabindex="-1" hidden>
 <b>Δεν πήραμε επιβεβαίωση.</b>
 <span>Στείλτε μας τη φωτογραφία με email. Τα στοιχεία σας είναι ήδη γραμμένα, απλώς προσθέστε τη φωτογραφία.</span>
 <a class="pill gold" id="mail" href="mailto:xana.zontanes@gmail.com">Στείλτε τη με email</a>
 </div>
-<p class="note">Σας καλούμε για την πληρωμή. Μετά, την έχετε έτοιμη εντός 1 ημέρας.</p>
+<p class="note">Πληρώνετε στο επόμενο βήμα, με ασφάλεια μέσω Revolut. Έτοιμη εντός 1 ημέρας από την πληρωμή.</p>
 </form>
 </div>
 </section>
@@ -140,7 +148,7 @@ footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding
 const API='https://script.google.com/macros/s/AKfycbxIXSekEWTmDuatq8kG8JqfaF1N1cXCdK97ey8UyxSd6zvqWmgipUju9gJT-yAmZ179/exec';
 const $=id=>document.getElementById(id),f=$('f'),ph=$('photo'),fl=$('fl'),send=$('send'),plan=$('plan'),mail=$('mail');
 const PICK='Πατήστε για να διαλέξετε φωτογραφία';
-let up=null,busy=false;
+let pics=[],busy=false;
 const post=async(o,ms)=>{
  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
  try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o),signal:c.signal}),j=await r.json();if(!j.ok)throw Error(j.error);return j;}
@@ -158,26 +166,47 @@ const shrink=async file=>{
   return await new Promise(ok=>c.toBlob(b=>ok(b||file),'image/jpeg',.92));
  }catch(_){return file;}
 };
-const upload=file=>{
- const job=(async()=>{const b=await shrink(file);if(b.size>14e6)throw Error('size');return(await post({action:'photo',type:b.type,data:await b64(b)},60000)).photo;})();
- up=job;fl.textContent='Ανεβαίνει η φωτογραφία…';
- job.then(()=>{if(up===job)fl.textContent='Η φωτογραφία είναι έτοιμη';},()=>{if(up===job){up=null;fl.textContent='Επιλέχθηκε: '+file.name;}});
+const err=$('err'),fs=$('fs'),thumbs=$('thumbs'),max=()=>$('p3').checked?5:1;
+const start=p=>{
+ const job=(async()=>{const b=await shrink(p.file);if(b.size>14e6)throw Error('size');return(await post({action:'photo',type:b.type,data:await b64(b)},90000)).photo;})();
+ p.job=job;p.done=false;job.then(()=>{p.done=true;draw();},()=>{if(p.job===job)p.job=null;draw();});
  return job;
 };
-ph.addEventListener('change',()=>{const x=ph.files[0];plan.hidden=true;if(x)upload(x);else{up=null;fl.textContent=PICK;}});
+const price=()=>$('p3').checked?45:$('p2').checked?27:12,label=()=>'Συνέχεια στην πληρωμή · €'+price();
+const draw=()=>{
+ const n=pics.length,m=max(),wait=pics.some(p=>p.job&&!p.done);
+ ph.multiple=m>1;
+ fl.textContent=!n?(m>1?'Πατήστε για να διαλέξετε 5 φωτογραφίες':PICK):wait?(n>1?'Ανεβαίνουν οι φωτογραφίες…':'Ανεβαίνει η φωτογραφία…'):n<m?'Έχετε '+n+' από 5. Πατήστε για τις υπόλοιπες':m>1?'Και οι 5 φωτογραφίες είναι έτοιμες':'Η φωτογραφία είναι έτοιμη';
+ if(!busy)send.textContent=label();
+ fs.textContent=n&&n===m?(m>1?'Πατήστε μια μικρή εικόνα για να τη βγάλετε':'Πατήστε εδώ για να την αλλάξετε'):'από το κινητό σας';
+ thumbs.hidden=!n;
+ thumbs.replaceChildren(...pics.map((p,i)=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Βγάλτε τη φωτογραφία '+(i+1));
+  b.innerHTML='<img alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  b.firstChild.src=p.url;b.onclick=()=>{if(busy)return;URL.revokeObjectURL(p.url);pics=pics.filter(q=>q!==p);draw();};return b;
+ }));
+};
+ph.addEventListener('change',()=>{
+ const add=[...ph.files].map(file=>({file,url:URL.createObjectURL(file)}));ph.value='';if(!add.length||busy)return;
+ plan.hidden=true;err.hidden=true;
+ const m=max();pics=m===1?add.slice(0,1):[...pics,...add].slice(0,m);
+ pics.forEach(p=>{if(!p.job)start(p);});draw();
+});
+['p1','p2','p3'].forEach(id=>$(id).addEventListener('change',()=>{pics=pics.slice(0,max());err.hidden=true;draw();}));
 const fail=()=>{
- const d=new FormData(f),body='Όνομα: '+d.get('Όνομα')+'\nΚινητό: '+d.get('Κινητό')+'\nΠακέτο: '+d.get('Πακέτο')+'\n\nΠροσθέστε εδώ τη φωτογραφία σας.';
+ const d=new FormData(f),body='Όνομα: '+d.get('Όνομα')+'\nΚινητό: '+d.get('Κινητό')+'\nΠακέτο: '+d.get('Πακέτο')+'\n\n'+(max()>1?'Προσθέστε εδώ τις 5 φωτογραφίες σας.':'Προσθέστε εδώ τη φωτογραφία σας.');
  mail.href='mailto:xana.zontanes@gmail.com?subject='+encodeURIComponent('Νέα παραγγελία · Ξανά Ζωντανές')+'&body='+encodeURIComponent(body);
  send.textContent='Δοκιμάστε ξανά';plan.hidden=false;plan.focus({preventScroll:true});plan.scrollIntoView({block:'center'});
 };
 f.addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;
  const d=new FormData(f);if(d.get('_honey'))return;
+ if(pics.length<max()){err.textContent=max()>1?(pics.length?'Διαλέξτε ακόμα '+(5-pics.length)+' για να συμπληρωθούν οι 5.':'Διαλέξτε πρώτα τις 5 φωτογραφίες σας.'):'Διαλέξτε πρώτα τη φωτογραφία σας.';err.hidden=false;err.scrollIntoView({block:'center'});return;}
  busy=true;plan.hidden=true;send.disabled=true;send.textContent='Στέλνουμε…';
  try{
-  const photo=await(up||upload(ph.files[0]));
-  await post({action:'order',photo,name:d.get('Όνομα'),tel:d.get('Κινητό'),pack:d.get('Πακέτο')},25000);
-  location.href='thanks.html';
+  const photos=await Promise.all(pics.map(p=>p.job||start(p)));
+const price_=price(),o=await post({action:'order',photos,name:d.get('Όνομα'),tel:d.get('Κινητό'),pack:d.get('Πακέτο')},40000);
+  location.href='pay.html?p='+price_+'&k='+encodeURIComponent(o.ref);
  }catch(_){fail();}
  finally{busy=false;send.disabled=false;}
 });

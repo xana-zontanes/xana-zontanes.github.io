@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πληρωμή · Ξανά Ζωντανές</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500&family=Noto+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;align-items:flex-end;background:#1A1612 url(img/after.jpg) center/cover;color:#fff;font:18px/1.5 'Noto Sans',system-ui,sans-serif}
+main{width:100%;padding:28px 20px 34px;background:linear-gradient(180deg,rgba(20,16,12,0),rgba(20,16,12,.92) 30%);display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.box{background:#FBF7EF;color:#2B2620;border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.box span{font-size:15px;color:#5B4B3C}.box b{font-size:30px;line-height:1.1}p{margin:0}.back{background:none;color:#fff;min-height:44px;font-size:16px;text-decoration:underline}
+h1{font-family:'Noto Serif Display',Georgia,serif;font-weight:500;font-size:40px;line-height:1.08;margin:0}
+a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:999px;background:#F4C76B;color:#2B2620;text-decoration:none;font-weight:800;font-size:19px}
+</style>
+</head>
+<body>
+<main>
+<h1>Σας λάβαμε. Μένει μόνο η πληρωμή.</h1>
+<div class="box"><span>Ποσό</span><span>Κωδικός</span><b id="amt"></b><b id="ref"></b></div>
+<p>Στην επόμενη σελίδα γράψτε τον κωδικό σας στο πεδίο «Κωδικός Παραγγελίας». Πληρώνετε με κάρτα.</p>
+<a id="pay" href="#">Πληρωμή</a>
+<p>Μόλις λάβουμε την πληρωμή, η παραγγελία σας είναι έτοιμη εντός 1 ημέρας. Θα σας τη στείλουμε στο κινητό σας.</p>
+<a class="back" href="./">Πίσω στην αρχική</a>
+</main>
+<script>
+{
+const LINKS={12:'1f767dcc-6792-4069-97f5-d164181baa5c',27:'c558a84f-75b8-483c-8076-c279ee949e37',45:'7aef3aee-1c32-4f3c-8e5c-939d86dd4142'},q=new URLSearchParams(location.search),p=['12','27','45'].includes(q.get('p'))?q.get('p'):'12',k=/^XZ\d{4}$/.test(q.get('k'))?q.get('k'):'';
+document.getElementById('amt').textContent='€'+p;document.getElementById('ref').textContent=k;
+const a=document.getElementById('pay');a.href='https://checkout.revolut.com/pay/'+LINKS[p];a.textContent='Πληρωμή €'+p;
+if(k)a.addEventListener('click',()=>{try{navigator.clipboard.writeText(k).catch(()=>{});}catch(_){}});
+}
+</script>
+</body>
+</html>
