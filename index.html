@@ -105,13 +105,16 @@ a{color:inherit}
 .fld input{font:inherit;font-weight:400;font-size:18px;padding:14px;border:2px solid #DDD3C3;border-radius:14px;background:#fff;color:var(--ink)}
 #order .note{margin:0;font-size:15px;text-align:center;color:#5B4B3C}
 #order .err{margin:0;font-size:15px;font-weight:700;color:#A23A22}
+#plan{background:#FBE3DC;color:var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#plan[hidden]{display:none}
+#send:disabled{opacity:.7;cursor:default}
 footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding:22px 20px}
 </style>
 <section id="order" class="scene">
 <img class="bg" src="img/after.jpg" alt="" aria-hidden="true">
 <div class="shade"></div>
 <div class="in">
-<form id="f" action="https://formsubmit.co/xana.zontanes@gmail.com" method="POST" enctype="multipart/form-data">
+<form id="f" action="https://formsubmit.co/xana.zontanes@gmail.com" method="POST" enctype="multipart/form-data" target="sink">
 <h2>Στείλτε τη φωτογραφία σας</h2>
 <div class="prices"><span>1 φωτογραφία €12</span><span>5 για €45</span><span>Κίνηση +€15</span></div>
 <label class="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="fl">Πατήστε για να διαλέξετε φωτογραφία</span><small>από το κινητό σας</small><input id="photo" type="file" name="attachment" accept="image/*" required></label>
@@ -121,12 +124,19 @@ footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding
 <label class="fld">Το κινητό σας<input id="tel" type="tel" name="Κινητό" autocomplete="tel" inputmode="tel" required></label>
 <input type="hidden" name="_subject" value="Νέα παραγγελία · Ξανά Ζωντανές">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" id="next" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" id="err" hidden></p>
-<button class="pill gold" type="submit">Αποστολή</button>
+<button class="pill gold" id="send" type="submit">Αποστολή</button>
+<div id="plan" role="alert" tabindex="-1" hidden>
+<b>Δεν πήραμε επιβεβαίωση.</b>
+<span>Στείλτε μας τη φωτογραφία με email. Τα στοιχεία σας είναι ήδη γραμμένα, απλώς προσθέστε τη φωτογραφία.</span>
+<a class="pill gold" id="mail" href="mailto:xana.zontanes@gmail.com">Στείλτε τη με email</a>
+</div>
 <p class="note">Σας καλούμε για την πληρωμή. Μετά, την έχετε έτοιμη εντός 1 ημέρας.</p>
 </form>
+<iframe name="sink" id="sink" title="Αποστολή παραγγελίας" hidden></iframe>
 </div>
 </section>
 <footer>Ξανά Ζωντανές · Instagram, Facebook, TikTok: @xana.zontanes · xana.zontanes@gmail.com</footer>
@@ -136,6 +146,26 @@ footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding
 const ph=document.getElementById('photo'),fl=document.getElementById('fl'),err=document.getElementById('err');
 document.getElementById('next').value=location.href.replace(/[#?].*$/,'').replace(/index\.html$/,'')+'thanks.html';
 ph.addEventListener('change',()=>{const f=ph.files[0];if(!f)return;fl.textContent='Επιλέχθηκε: '+f.name;err.hidden=true;if(f.size>9.5*1024*1024){err.textContent='Η φωτογραφία είναι πολύ μεγάλη. Δοκιμάστε μια μικρότερη (έως 9 MB).';err.hidden=false;ph.value='';fl.textContent='Πατήστε για να διαλέξετε φωτογραφία';}});
+const f=document.getElementById('f'),send=document.getElementById('send'),sink=document.getElementById('sink'),plan=document.getElementById('plan'),mail=document.getElementById('mail');
+let busy=false,timer=0;
+const fail=()=>{
+ if(!busy)return;busy=false;clearTimeout(timer);
+ send.disabled=false;send.textContent='Δοκιμάστε ξανά';
+ const d=new FormData(f),body='Όνομα: '+d.get('Όνομα')+'\nΚινητό: '+d.get('Κινητό')+'\nΠακέτο: '+d.get('Πακέτο')+'\n\nΠροσθέστε εδώ τη φωτογραφία σας.';
+ mail.href='mailto:xana.zontanes@gmail.com?subject='+encodeURIComponent('Νέα παραγγελία · Ξανά Ζωντανές')+'&body='+encodeURIComponent(body);
+ plan.hidden=false;plan.focus({preventScroll:true});plan.scrollIntoView({block:'center'});
+};
+f.addEventListener('submit',e=>{
+ if(busy){e.preventDefault();return;}
+ busy=true;plan.hidden=true;send.disabled=true;send.textContent='Στέλνουμε τη φωτογραφία…';
+ timer=setTimeout(fail,45000);
+});
+sink.addEventListener('load',()=>{
+ if(!busy)return;
+ let path='';try{path=sink.contentWindow.location.pathname;}catch(_){}
+ if(path.endsWith('/thanks.html')){clearTimeout(timer);location.href='thanks.html';}
+ else if(path!=='blank')fail();
+});
 }
 </script>
 </body>
