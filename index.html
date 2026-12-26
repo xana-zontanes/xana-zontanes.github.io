@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ξανά Ζωντανές</title>
+<meta name="claude:search" content="Σελίδα για υπηρεσία αποκατάστασης παλιών οικογενειακών φωτογραφιών. Ο επισκέπτης βλέπει ένα πριν και μετά, διαβάζει πώς γίνεται και στέλνει τη φωτογραφία του με μια απλή φόρμα. Μεγάλες φωτογραφίες σε όλη την οθόνη με κουμπιά πάνω τους.">
+<meta name="description" content="Αποκατάσταση παλιών φωτογραφιών: καθάρισμα, χρώμα, ακόμα και κίνηση. Στείλτε τη φωτογραφία από το κινητό σας. Δείγμα πρώτα, από €12.">
+<meta property="og:title" content="Ξανά Ζωντανές · Οι παλιές σας φωτογραφίες, ξανά ζωντανές">
+<meta property="og:description" content="Καθάρισμα, χρώμα, ακόμα και κίνηση. Δείγμα πρώτα, από €12.">
+<meta property="og:image" content="img/grandma.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;1,500&family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2620;--gold:#F4C76B;--red:#D9573B;--paper:#FBF7EF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1A1612;color:#fff;font:18px/1.5 'Noto Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Noto Serif Display',Georgia,serif;font-weight:500;margin:0;line-height:1.08}
+a{color:inherit}
+.scene{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene>.shade{position:absolute;inset:0}
+.scene>.in{position:relative;flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:22px 20px 30px}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;min-height:60px;padding:16px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;width:100%}
+.pill:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top .shade{background:linear-gradient(180deg,rgba(20,16,12,.72) 0%,rgba(20,16,12,0) 28%,rgba(20,16,12,0) 52%,rgba(20,16,12,.9) 100%)}
+#top .brand{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+#top h1{font-size:clamp(36px,10vw,52px);text-shadow:0 2px 14px rgba(0,0,0,.35);margin-top:6px}
+#top .tag{position:absolute;top:47%;font-size:15px;font-weight:800;color:var(--ink);padding:7px 14px;border-radius:999px}
+#top .sticker{position:absolute;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#top .cta{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.gold{background:var(--gold);color:var(--ink)}
+.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)!important;font-size:18px}
+</style>
+<section id="top" class="scene">
+<img class="bg" src="img/grandma.jpg" alt="Πορτρέτο ηλικιωμένης γυναίκας, μισό ασπρόμαυρο και μισό έγχρωμο" style="object-position:50% 40%">
+<div class="shade"></div>
+<div class="in">
+<div class="brand">Ξανά Ζωντανές</div>
+<h1>Η γιαγιά, ξανά με χρώμα.</h1>
+<span class="tag" style="left:16px;background:#ECE6DC">Πριν</span>
+<span class="tag" style="right:16px;background:var(--gold)">Μετά</span>
+<div class="sticker" style="top:60%;right:18px;transform:rotate(8deg);background:#fff;color:var(--ink);padding:12px 14px;border-radius:14px;text-align:center"><div style="font-size:13px;font-weight:700">από</div><div style="font-family:'Noto Serif Display',serif;font-size:30px;line-height:1">€12</div></div>
+<div class="sticker" style="top:64%;left:18px;transform:rotate(-6deg);background:var(--red);color:#fff;font-size:15px;font-weight:800;padding:10px 14px;border-radius:12px">Δείγμα δωρεάν</div>
+<div class="cta">
+<a class="pill gold" href="#order"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Ζωντανέψτε τη δική σας</a>
+<a class="pill ghost" href="#how">Πώς γίνεται;</a>
+</div>
+</div>
+</section>
+
+<style>
+#how .shade{background:rgba(20,14,8,.55)}
+#how .card{margin-top:auto;background:var(--paper);color:var(--ink);border-radius:8px;padding:28px 22px 22px;transform:rotate(-1.5deg);box-shadow:0 22px 50px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column;gap:16px}
+#how .tape{position:absolute;top:-14px;left:50%;margin-left:-55px;width:110px;height:28px;background:rgba(244,199,107,.85);transform:rotate(3deg)}
+#how h2{font-size:32px}
+#how ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+#how li{display:flex;gap:14px;align-items:flex-start}
+#how .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center}
+#how .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#how figure{margin:0}#how figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+#how figcaption{font-size:14px;font-weight:700;text-align:center;margin-top:4px}
+#how .src{font-size:13px;color:#6B5D4E;margin:0}
+.dark{background:var(--ink);color:var(--paper)}
+</style>
+<section id="how" class="scene">
+<img class="bg" src="img/table.jpg" alt="" aria-hidden="true" style="object-position:51% 50%">
+<div class="shade"></div>
+<div class="in">
+<div class="card">
+<div class="tape"></div>
+<h2>Πώς γίνεται</h2>
+<ol>
+<li><span class="n">1</span><span><b>Φωτογραφίστε</b> την παλιά φωτογραφία με το κινητό σας.</span></li>
+<li><span class="n">2</span><span><b>Στείλτε την</b> με το κουμπί πιο κάτω.</span></li>
+<li><span class="n">3</span><span><b>Σας στέλνουμε δείγμα</b>. Πληρώνετε μόνο αν σας αρέσει.</span></li>
+</ol>
+<div class="ba">
+<figure><img src="img/before.jpg" alt="Ασπρόμαυρη φωτογραφία του 1903: γυναίκα στην πόρτα μπαλκονιού" loading="lazy"><figcaption>Πριν</figcaption></figure>
+<figure><img src="img/after.jpg" alt="Η ίδια φωτογραφία αποκατεστημένη, σε φυσικά χρώματα" loading="lazy"><figcaption>Μετά</figcaption></figure>
+</div>
+<p class="src">Δουλειά μας σε αρχειακή φωτογραφία: Fred Boissonnas, Ακράτα 1903 · ΕΛΙΑ-ΜΙΕΤ, CC BY 4.0</p>
+<a class="pill dark" href="#order">Στείλτε μια φωτογραφία</a>
+</div>
+</div>
+</section>
+
+<style>
+#order .shade{background:linear-gradient(180deg,rgba(20,16,12,.35),rgba(20,16,12,.85))}
+#order form{margin-top:auto;background:rgba(251,247,239,.97);color:var(--ink);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+#order h2{font-size:30px}
+#order .prices{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:15px;font-weight:700;color:#5B4B3C}#order .prices span{white-space:nowrap}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--ink);border-radius:16px;padding:22px 14px;text-align:center;font-weight:800;font-size:19px;cursor:pointer;background:#fff}
+.drop small{font-weight:500;font-size:15px;color:#5B4B3C}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid #DDD3C3;border-radius:14px;padding:14px;background:#fff;font-size:17px}
+.opt input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.fld input{font:inherit;font-weight:400;font-size:18px;padding:14px;border:2px solid #DDD3C3;border-radius:14px;background:#fff;color:var(--ink)}
+#order .note{margin:0;font-size:15px;text-align:center;color:#5B4B3C}
+#order .err{margin:0;font-size:15px;font-weight:700;color:#A23A22}
+footer{background:#1A1612;color:#CFC5B6;font-size:14px;text-align:center;padding:22px 20px}
+</style>
+<section id="order" class="scene">
+<img class="bg" src="img/after.jpg" alt="" aria-hidden="true">
+<div class="shade"></div>
+<div class="in">
+<form id="f" action="https://formsubmit.co/xana.zontanes@gmail.com" method="POST" enctype="multipart/form-data">
+<h2>Στείλτε τη φωτογραφία σας</h2>
+<div class="prices"><span>1 φωτογραφία €12</span><span>5 για €45</span><span>Κίνηση +€15</span></div>
+<label class="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="fl">Πατήστε για να διαλέξετε φωτογραφία</span><small>από το κινητό σας</small><input id="photo" type="file" name="attachment" accept="image/*" required></label>
+<label class="opt"><input id="p1" type="radio" name="Πακέτο" value="Καθάρισμα και χρώμα (€12)" checked>Καθάρισμα και χρώμα · €12</label>
+<label class="opt"><input id="p2" type="radio" name="Πακέτο" value="Και να κινείται σε βίντεο (€27)">Και να κινείται σε βίντεο · €27</label>
+<label class="fld">Το όνομά σας<input id="name" type="text" name="Όνομα" autocomplete="name" required></label>
+<label class="fld">Το κινητό σας<input id="tel" type="tel" name="Κινητό" autocomplete="tel" inputmode="tel" required></label>
+<input type="hidden" name="_subject" value="Νέα παραγγελία · Ξανά Ζωντανές">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" id="next" value="">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err" id="err" hidden></p>
+<button class="pill gold" type="submit">Αποστολή</button>
+<p class="note">Σας στέλνουμε δείγμα στο κινητό. Δεν πληρώνετε τίποτα τώρα.</p>
+</form>
+</div>
+</section>
+<footer>Ξανά Ζωντανές · Instagram, Facebook, TikTok: @xana.zontanes · xana.zontanes@gmail.com</footer>
+
+<script>
+{
+const ph=document.getElementById('photo'),fl=document.getElementById('fl'),err=document.getElementById('err');
+document.getElementById('next').value=location.href.replace(/[#?].*$/,'').replace(/index\.html$/,'')+'thanks.html';
+ph.addEventListener('change',()=>{const f=ph.files[0];if(!f)return;fl.textContent='Επιλέχθηκε: '+f.name;err.hidden=true;if(f.size>9.5*1024*1024){err.textContent='Η φωτογραφία είναι πολύ μεγάλη. Δοκιμάστε μια μικρότερη (έως 9 MB).';err.hidden=false;ph.value='';fl.textContent='Πατήστε για να διαλέξετε φωτογραφία';}});
+}
+</script>
+</body>
+</html>
